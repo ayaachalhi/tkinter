@@ -1,0 +1,98 @@
+from tkinter import *
+from tkinter import ttk
+
+root = Tk()
+root.title("Opdracht 2")
+root.geometry("500x400")
+
+# =====================
+# Gegevens
+# =====================
+
+gegevens = LabelFrame(root,
+                      bg="lightblue",
+                      padx=20,
+                      pady=20)
+
+gegevens.pack(fill="x",
+              padx=10,
+              pady=10)
+
+Label(gegevens,
+      text="Voornaam").grid(row=0,
+                            column=0,
+                            padx=10,
+                            pady=10)
+
+Entry(gegevens).grid(row=0,
+                     column=1)
+
+Label(gegevens,
+      text="Familienaam").grid(row=1,
+                               column=0,
+                               padx=10,
+                               pady=10)
+
+Entry(gegevens).grid(row=1,
+                     column=1)
+
+# =====================
+# Geslacht
+# =====================
+
+geslacht_frame = LabelFrame(root,
+                            bg="lightgreen",
+                            padx=20,
+                            pady=20)
+
+geslacht_frame.pack(fill="x",
+                    padx=10,
+                    pady=10)
+
+geslacht = StringVar()
+
+Label(geslacht_frame,
+      text="geslacht").grid(row=0,column=0)
+
+Radiobutton(geslacht_frame,
+            text="M",
+            variable=geslacht,
+            value="M").grid(row=0,column=3)
+
+Radiobutton(geslacht_frame,
+            text="V",
+            variable=geslacht,
+            value="V").grid(row=0,column=4)
+
+# =====================
+# Beroep
+# =====================
+
+beroep_frame = LabelFrame(root,
+                          bg="#ddf0dd",
+                          padx=20,
+                          pady=20)
+
+beroep_frame.pack(fill="x",
+                  padx=10,
+                  pady=10)
+
+Label(beroep_frame,
+      text="Beroep").grid(row=0,
+                          column=0,
+                          padx=10)
+
+beroep = ttk.Combobox(beroep_frame)
+
+beroep["values"] = (
+    "Student",
+    "Leerkracht",
+    "Programmeur",
+    "Verpleegkundige"
+)
+
+beroep.set("Kies uw beroep uit de lijst")
+beroep.grid(row=0,
+            column=1)
+
+root.mainloop()
